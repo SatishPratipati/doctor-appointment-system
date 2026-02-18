@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors - Health Plus</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body { background: #f0f4f8; font-family: 'Segoe UI', sans-serif; margin: 0; }
+        .hero-clean { background: #929492; color: black; padding: 60px 20px; text-align: center; font-size: 40px;}
+        .search-container { margin-top: -30px; display: flex; justify-content: center; }
+        .search-bar { background: white; padding: 10px 25px; border-radius: 60px; width: 80%; max-width: 700px; display: flex; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .search-bar input { flex: 1; border: none; outline: none; font-size: 16px; }
+        
+        .doctor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 50px; }
+        .doc-card { background: white; border-radius: 15px; padding: 20px; text-align: center; transition: 0.3s; border: 1px solid #0b0a0a; }
+        .doc-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .doc-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; }
+        .book-btn-new { background: #0bc0e4; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
+
+        /* MODAL CSS */
+        .modal-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); z-index: 1000; }
+        .modal-box { background: white; width: 90%; max-width: 500px; margin: 50px auto; border-radius: 20px; padding: 30px; position: relative; animation: pop 0.3s ease; }
+        @keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close-x { position: absolute; right: 20px; top: 15px; font-size: 25px; cursor: pointer; }
+
+        /* KEYFRAMES FOR NOTIFICATION - SIRF EK BAAR */
+        @keyframes slideDownFade {
+            0% { opacity: 0; transform: translate(-50%, -20px); }
+            10% { opacity: 1; transform: translate(-50%, 0); }
+            90% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, -20px); }
+        }
+
+        .notification-banner {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 40px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-weight: bold;
+            text-align: center;
+            min-width: 300px;
+            animation: slideDownFade 5s forwards;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo"><a href="{% url 'home' %}">HEALTH PLUS +</a></div>
+            <ul>
+                {% comment %} <li><a href="{% url 'home' %}">Home</a></li> {% endcomment %}
+                <li><a href="{% url 'about' %}">About us</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'my_bookings' %}">My Bookings</a></li>
+                <li><button class="nav-btn"><a href="{% url 'logout' %}">Logout</a></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    {% if messages %}
+        <div id="toast-container">
+            {% for message in messages %}
+                <div class="notification-banner">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="hero-clean">
+        <h1 style="font-size: 60px; font-weight: 900; color: white;">
+        Welcome <span style="color: #14dbed;">{{ user.username }}</span></h1>
+        <h2>Our Specialist Doctors</h2>
+        <p>Book your slot in just a few clicks</p>
+    </div>
+
+    <div class="search-container">
+        <div class="search-bar"><input type="text" placeholder="Search Doctors..."></div>
+    </div>
+
+    <div class="doctor-grid">
+        <div class="doc-card">
+            <img src="{% static 'images/jeevan kumar.jpg' %}" class="doc-img">
+            <h3>Dr. Jeevan Kumar</h3>
+            <p style="color:black]">Cardiologist</p>
+            <button class="book-btn-new" onclick="openBooking('Dr. Jeevan Kumar')">Book Now</button>
+        </div>
+        <div class="doc-card">
+            <img src="{% static 'images/samaram.jpg' %}" class="doc-img">
+            <h3>Dr. Samaram</h3>
+            <p style="color:black">Nephrologist</p>
+            <button class="book-btn-new" onclick="openBooking('Dr. Samaram')">Book Now</button>
+        </div>
+        <div class="doc-card">
+            <img src="{% static 'images/phindra.jpg' %}" class="doc-img">
+            <h3>Dr. Phanindra</h3>
+            <p style="color:black">Endocrinologist</p>
+            <button class="book-btn-new" onclick="openBooking('Dr.Phanindra')">Book Now</button>
+        </div>
+        <div class="doc-card">
+            <img src="{% static 'images/naresh.jpg' %}" class="doc-img">
+            <h3>Dr. Naresh Trehan</h3>
+            <p style="color:black">General Physician</p>
+            <button class="book-btn-new" onclick="openBooking('Dr.Naresh Trehan')">Book Now</button>
+        </div>
+        <div class="doc-card">
+            <img src="{% static 'images/indira.jpg' %}" class="doc-img">
+            <h3>Dr. Indira Hinduja</h3>
+            <p style="color:black">👶 Pediatrician</p>
+            <button class="book-btn-new" onclick="openBooking('Dr.Indira Hinduja')">Book Now</button>
+        </div>
+        <div class="doc-card">
+            <img src="{% static 'images/👶 Pediatrician (Child Specialist).png' %}" class="doc-img">
+            <h3>Dr. Nirmala Raghavan</h3>
+            <p style="color:black">🧠 Neurologist</p>
+            <button class="book-btn-new" onclick="openBooking('Dr.Nirmala Raghavan')">Book Now</button>
+        </div>
+        <div class="doc-card">
+            <img src="{% static 'images/ramanik.jpg' %}" class="doc-img">
+            <h3>Dr. Ramneek Mahajan</h3>
+            <p style="color:black">🦴 Orthopedic Specialist</p>
+            <button class="book-btn-new" onclick="openBooking('Dr.Ramneek Mahajan')">Book Now</button>
+        </div>
+        <div class="doc-card">
+            <img src="{% static 'images/ranjana.jpg' %}" class="doc-img">
+            <h3>Dr. Ranjana Kumari</h3>
+            <p style="color:black">👩‍⚕ Gynecologist</p>
+            <button class="book-btn-new" onclick="openBooking('Dr.Ranjana Kumari')">Book Now</button>
+        </div>
+    </div>
+
+    <div id="bookModal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-x" onclick="closeBooking()">×</span>
+            <form action="{% url 'book_appointment' %}" method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="doctor_name" id="hiddenDocName">
+                <h2 id="docName" style="color:#083d3f"></h2>
+                <hr>
+                <div style="margin-top:20px;">
+                    <label>Select Date:</label>
+                    <input type="date" name="date" required style="width:100%; padding:10px; margin:10px 0;">
+                    <label>Select Time:</label>
+                    <select name="time" required style="width:100%; padding:10px; margin:10px 0;">
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                    </select>
+                    <button type="submit" class="book-btn-new" style="background:#083d3f; color:white;">Confirm Appointment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        
+        window.onload = function() {
+            const container = document.getElementById('toast-container');
+            if (container) {
+                setTimeout(function() {
+                    container.remove();
+                }, 5500);
+            }
+        };
+
+        function openBooking(name) {
+            document.getElementById('docName').innerText = "Booking with " + name;
+            document.getElementById('hiddenDocName').value = name;
+            document.getElementById('bookModal').style.display = "block";
+        }
+
+        function closeBooking() {
+            document.getElementById('bookModal').style.display = "none";
+        }
+    </script>
+</body>
+</html>

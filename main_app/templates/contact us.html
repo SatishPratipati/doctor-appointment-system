@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Health Plus</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+         body {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                      url('https://i.pinimg.com/1200x/f4/a5/94/f4a594cbfe14a8cd3cd8b4d048feccb9.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+        .contact-container {
+            display: flex;
+            width: 90%;
+            max-width: 1000px;
+            background: white;
+            margin: 50px auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Left Side: Contact Info */
+        .contact-info {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-info h2 { font-size: 28px; color: #3498db; }
+        .info-item h3 { font-size: 18px; margin-bottom: 5px; color: #3498db; }
+        .info-item p { font-size: 16px; line-height: 1.6; color: #ecf0f1; }
+
+        /* Right Side: Contact Form */
+        .contact-form-wrapper {
+            padding: 40px;
+            width: 60%;
+        }
+
+        .contact-form-wrapper h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        label { font-weight: bold; margin-bottom: 5px; color: #333; }
+        
+        input, textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        textarea { height: 120px; resize: none; }
+
+        /* Centered Button matching Registration page */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .send-btn {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px 40px;
+            border-radius: 25px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .send-btn:hover { background-color: #219150; transform: scale(1.05); }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo"><a href="{% url 'home' %}">HEALTH PLUS +</a></div>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About us</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><button><a href="{% url 'register' %}">Registration</a></button></li>
+                <li><button><a href="{% url 'login' %}">Login</a></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            <div class="info-item">
+                <h3>📍 Address</h3>
+                <p>123 Health Plus, Jubilee Hills,<br>Hyderabad, Telangana - 500033</p>
+            </div>
+            <div class="info-item">
+                <h3>📞 Phone</h3>
+                <p>+91 98765 43XXX<br>040-1234567</p>
+            </div>
+            <div class="info-item">
+                <h3>📧 Email</h3>
+                <p>support@healthplus.com<br>info@healthplus.com</p>
+            </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="padding: 15px; margin-bottom: 20px; border: 1px solid transparent; border-radius: 4px; color: #155724; background-color: #d4edda; border-color: #c3e6cb; text-align: center; font-weight: bold;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+    <h2>Send us a Message</h2>
+    <form action="" method="POST">
+        {% csrf_token %} <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Message</label>
+            <textarea name="message" placeholder="How can we help you?" required></textarea>
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="send-btn">Send Message</button>
+        </div>
+    </form>
+</div>
+    </div>
+
+</body>
+</html>

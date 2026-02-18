@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Health Plus</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .about-section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .about-header h1 {
+            font-size: 42px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .about-header p {
+            font-size: 18px;
+            color: #7f8c8d;
+        }
+
+        /* Content Flex Layout */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 30px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* 4. Stats Section */
+        .stats {
+            background: #2c3e50;
+            color: white;
+            padding: 50px 0;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box h3 {
+            font-size: 35px;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .stat-box p {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo"><a href="{% url 'home' %}">HEALTH PLUS +</a></div>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About us</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><button><a href="{% url 'register' %}">Registration</a></button></li>
+                <li><button><a href="{% url 'login' %}">Login</a></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="about-section">
+        <div class="about-header">
+            <h1>About Health Plus</h1>
+            <p>Dedicated to providing the best healthcare services since 2010.</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Who We Are</h2>
+                <p>Health Plus is a leading healthcare provider committed to delivering world-class medical services. Our state-of-the-art facility is equipped with the latest medical technology to ensure accurate diagnosis and effective treatment.</p>
+                <p>Our team consists of highly experienced doctors, compassionate nurses, and dedicated support staff who work together to provide personalized care to every patient.</p>
+                <p>We believe that quality healthcare should be accessible to everyone. That's why we have built this online appointment system to bridge the gap between patients and medical professionals.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://plus.unsplash.com/premium_photo-1681843126728-04eab730febe?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hospital Image" style="width:100%; max-width:600px;"alt="Our Hospital">
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>50+</h3>
+                <p>Specialist Doctors</p>
+            </div>
+            <div class="stat-box">
+                <h3>10,000+</h3>
+                <p>Happy Patients</p>
+            </div>
+            <div class="stat-box">
+                <h3>15+</h3>
+                <p>Years Experience</p>
+            </div>
+            <div class="stat-box">
+                <h3>24/7</h3>
+                <p>Emergency Care</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Appointment System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        h1{
+            padding-top : 20px;
+            padding-bottom: 0px;
+            margin-bottom: 10px;
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+        }
+        body{
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            overflow: hidden;
+            margin: 0;
+            background-image: url("https://i.pinimg.com/736x/72/66/93/726693cf83094cf1cb60e2a107880531.jpg");  
+            background-size: cover;           
+            background-position: center;      
+            background-repeat: no-repeat;     
+            background-attachment: fixed;     
+        }
+
+        
+        form{
+            border: 2px solid #ccc;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f9f9f9;
+            box-shadow: 0 0 10px gray;
+            width: 300px;
+            
+        }
+        form div{
+                display: flex;
+                flex-direction: column; 
+                margin-bottom: 8px;
+        }
+
+        input{
+            padding: 6px;
+            margin-top: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button{
+            padding: 8px 12px;
+            margin-right: 10px;
+        }
+        button[type="submit"]{
+            float: none;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        button[type="reset"]{
+            float: none;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+form{
+    width: 400px;
+    margin: 10px auto;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    background: #f9f9f9;
+    box-shadow: 0 0 10px gray;
+}
+.form-btn-group {
+    display: flex;
+    justify-content: center; 
+    gap: 15px;               
+    margin-top: 15px;
+    width: 100%;
+}
+.form-btn {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    width: auto !important;
+    float: none !important; 
+}
+.reset-btn {
+    background-color: #95a5a6;
+}
+.login-text{
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.login-text a{
+    color: blue;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-text a:hover{
+    text-decoration: none;
+}
+.pass-box{
+    position: relative;
+}
+.pass-box input{
+    width: 100%;
+    padding-right: 10px;  
+    box-sizing: border-box; 
+}
+.pass-box span{
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}     
+    </style>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo">
+                <a href="{% url 'home' %}">HEALTH PLUS +</a>
+            </div>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About us</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                {% comment %} <li><button><a href="{% url 'register' %}">Registration</a></button></li> {% endcomment %}
+                <li><button><a href="{% url 'login' %}">Login</a></button></li>
+            </ul>
+        </div>
+    </nav>
+        <h1><center>PATIENT REGISTRATION</center></h1>
+        
+        <form onsubmit="return validatePassword()" action="" method="post">
+    {% csrf_token %}
+
+    <div>
+        <label for="Username">Patient Name:</label>
+        <input type="text" id="Username" name="username" placeholder="Enter your username" required>
+    </div>
+
+    <div>
+        <label>Mobile No:</label>
+        <input type="tel" name="mobile" pattern="[0-9]{10}" placeholder="Enter 10 digit number" required>
+    </div>
+
+    <div>
+        <label for="Email">Email:</label>
+        <input type="email" id="Email" name="email" placeholder="Enter your Email" required>
+    </div>
+
+    <div class="pass-box">
+        <label>Create new Password:</label>
+        <input type="password" id="password1" name="password" placeholder="Enter new Password" required>
+        <span onclick="togglePass('password1')">👁</span>
+    </div>
+
+    <div class="pass-box">
+        <label>Confirm Password</label>
+        <input type="password" id="password2" placeholder="Enter confirm password" required>
+        <span onclick="togglePass('password2')">👁</span>
+    </div>
+
+    <span id="error" style="color:red;"></span> 
+
+    <div class="form-btn-group">
+        <button type="submit" class="form-btn">Create Account</button>
+        <button type="reset" class="form-btn reset-btn">Reset</button>
+    </div>
+</form>
+
+<script>
+function validatePassword(){
+    let p1 = document.getElementById("password1").value;
+    let p2 = document.getElementById("password2").value;
+    let error = document.getElementById("error");
+
+    if(p1 !== p2){
+        error.innerText = "Password not matched!";
+        return false;
+    }
+
+    error.innerText = "";
+    return true;
+}
+
+function togglePass(id){
+    let field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+}
+</script>
+
+    
+</body>
+</html>

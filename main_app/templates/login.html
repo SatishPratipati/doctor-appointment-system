@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Plus - Login</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                      url('https://i.pinimg.com/736x/0b/4e/d3/0b4ed3529a2527d07a48785e88e120f3.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+        h1 {
+            color: white;
+            padding-top: 40px;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        form {
+            width: 400px;
+            margin: 10px auto;
+            padding: 25px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            background: rgba(249, 249, 249, 0.95);
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        form div {
+            display: flex;
+            flex-direction: column; 
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        /* 4. Centering Form Buttons */
+        .form-btn-group {
+            display: flex;
+            flex-direction: row !important;
+            justify-content: center; 
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .login-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 20px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .reg-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .reg-link a {
+            color: blue;
+            font-weight: bold;
+        }
+        .pass-box {
+            position: relative;
+        }
+        .pass-box span {
+            position: absolute;
+            right: 15px;
+            top: 35px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo">
+                <a href="{% url 'home' %}">HEALTH PLUS +</a>
+            </div>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About us</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><button><a href="{% url 'register' %}">Registration</a></button></li>
+                {% comment %} <li><button><a href="{% url 'login' %}">Login</a></button></li> {% endcomment %}
+            </ul>
+        </div>
+    </nav>
+
+    <h1>PATIENT LOGIN</h1>
+    <form action="" method="post">
+    {% csrf_token %}
+    <div>
+        <label>Username:</label>
+        <input type="text" name="username" required>
+    </div>
+    <div class="pass-box">
+        <label>Password:</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+    <div class="form-btn-group">
+        <button type="submit" class="login-btn">Login</button>
+    </div>
+</form>
+
+    <script>
+        function togglePass() {
+            let field = document.getElementById("password");
+            field.type = field.type === "password" ? "text" : "password";
+        }
+    </script>
+
+</body>
+</html>

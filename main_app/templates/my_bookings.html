@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Health Plus</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                              url('https://i.pinimg.com/736x/39/43/dd/3943ddd4a32a6788cb9459aa30efe9a6.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+
+        .booking-container { 
+            max-width: 1000px; 
+            margin: 80px auto; 
+            padding: 30px; 
+            background: rgba(255, 255, 255, 0.95); 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); 
+            color: #333; 
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+        }
+
+        th, td { 
+            padding: 15px; 
+            border-bottom: 1px solid #ddd; 
+            text-align: center; 
+        }
+
+        th { 
+            background-color: #3498db; 
+            color: white; 
+            font-size: 18px;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* TOAST NOTIFICATION STYLES */
+        @keyframes slideInAndFade {
+            0% { opacity: 0; transform: translateY(-50px) translateX(-50%); }
+            10% { opacity: 1; transform: translateY(0) translateX(-50%); }
+            90% { opacity: 1; transform: translateY(0) translateX(-50%); }
+            100% { opacity: 0; transform: translateY(-20px) translateX(-50%); }
+        }
+
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10000;
+            background: #e74c3c; /* Red color for cancel */
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-weight: bold;
+            text-align: center;
+            min-width: 250px;
+            animation: slideInAndFade 5s forwards;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo"><a href="{% url 'home' %}">HEALTH PLUS +</a></div>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About us</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'doctor_list' %}">Doctors</a></li>
+                <li><button class="nav-btn"><a href="{% url 'logout' %}">Logout</a></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    {% if messages %}
+        <div id="msg-container">
+            {% for message in messages %}
+                <div class="toast-notification">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="booking-container">
+        <h2>Your Previous Appointments</h2>
+        {% if appointments %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Doctor Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Booked On</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appointments %}
+                    <tr>
+                        <td>{{ appt.doctor_name }}</td>
+                        <td>{{ appt.appointment_date }}</td>
+                        <td>{{ appt.appointment_time }}</td>
+                        <td>{{ appt.booked_at|date:"d M Y" }}</td>
+                        <td>
+                            <a href="{% url 'cancel_appointment' appt.id %}" 
+                               onclick="return confirm('Are you sure you want to cancel this appointment?')" 
+                               style="background: #e74c3c; color: white; padding: 6px 18px; border-radius: 20px; text-decoration: none; font-size: 14px; font-weight: bold;">
+                               Cancel
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div style="text-align: center; padding: 20px;">
+                <p style="font-size: 18px;">No appointments found. <a href="{% url 'doctor_list' %}" style="color: #3498db; font-weight: bold;">Book one now!</a></p>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Message ko DOM se hatane ke liye
+        window.onload = function() {
+            const container = document.getElementById('msg-container');
+            if (container) {
+                setTimeout(() => {
+                    container.remove();
+                }, 5500);
+            }
+        };
+    </script>
+</body>
+</html>

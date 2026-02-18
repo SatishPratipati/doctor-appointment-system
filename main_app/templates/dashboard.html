@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Appointment System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .hero {
+            height: 80vh;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("https://as2.ftcdn.net/v2/jpg/05/05/10/61/1000_F_505106152_xWHMoW0DmIxVHuczIQZeATHfYj3rPghd.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-btn {
+            background: #27ae60;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero-btn:hover {
+            background: #2ecc71;
+            transform: translateY(-3px);
+        }
+
+        /* 4. Services Section */
+        .services {
+            padding: 60px 50px;
+            text-align: center;
+            background: white;
+        }
+
+        .services h2 {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 40px;
+        }
+
+        .service-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .service-box {
+            background: #b5f2ea;
+            padding: 30px;
+            width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .service-box i {
+            font-size: 40px;
+            color: #3498db;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-box h3 { margin-bottom: 15px; color: #333; }
+        .service-box h4 { margin-bottom: 15px; color: #333; }
+        .service-box p { color: #090909; font-size: 15px; line-height: 1.5; }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo">
+                <a href="{% url 'home' %}l">HEALTH  PLUS +</a>
+            </div>
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about' %}">About us</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><button><a href="{% url 'register' %}">Registration</a></button></li>
+                <li><button><a href="{% url 'login' %}">Login</a></button></li>
+            </ul>
+        </div>
+    </nav>
+    <section class="hero">
+        <h1>Your Health is Our Top Priority</h1>
+        <p>Book appointments with the best doctors in your area. Quick, easy, and reliable healthcare management at your fingertips.</p>
+        <a href="{% url 'register' %}" class="hero-btn">Get Started Today</a>
+    </section>
+
+    <section class="services">
+        <h2>Our Excellence Services</h2>
+        
+        <div class="service-container">
+            <div class="service-box">
+                <h3>Cardiology</h3>
+                <p>Expert heart care with state-of-the-art diagnostic tools and personalized treatment plans.</p>
+            </div>
+            <div class="service-box">
+                <h3>Neurology</h3>
+                <p>Advanced treatment for brain and nervous system disorders by top neurologists.</p>
+            </div>
+            <div class="service-box">
+                <h3>Pediatrics</h3>
+                <p>Gentle and comprehensive medical care for your children, from infants to teenagers.</p>
+            </div>
+            <div class="service-box">
+                <h4>Orthopedic</h4>
+                <p>A strong skeleton is the foundation of a healthy life.</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
